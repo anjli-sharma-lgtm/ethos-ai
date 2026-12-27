@@ -271,7 +271,7 @@ async function loadStatus() {
   try {
     const s = await getJson("/api/status");
     $("status").textContent = `On-device, ${s.host}`;
-    $("status").title = `${s.model}, ${s.chunks} passages`;
+    $("status").title = `${s.model}, ${s.chunks} passages, ${s.mode} search`;
     $("status").classList.remove("offline");
   } catch {
     $("status").textContent = "Not running";

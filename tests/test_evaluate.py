@@ -76,6 +76,6 @@ def test_result_row_leaves_scoring_to_the_person():
     q = {"id": "1", "type": "easy", "question": "q", "expected_answer": "a", "expected_page": "50"}
     result = {"text": "t", "status": "answered", "seconds": 1.0, "hits": [{"pdf_page": 50}, {"pdf_page": 13}],
               "citations": [{"pdf_page": 50}, {"pdf_page": 50}]}
-    out = evaluate.result_row(q, result, 2000)
-    assert (out["score"], out["made_up"]) == ("", "")
+    out = evaluate.result_row(q, result, 2000, "hybrid")
+    assert (out["score"], out["made_up"], out["retrieval_mode"]) == ("", "", "hybrid")
     assert (out["cited_pages"], out["retrieval_hit"], out["refused"]) == ("50", "yes", "no")

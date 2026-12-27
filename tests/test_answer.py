@@ -16,7 +16,7 @@ class FakeRetriever:
         self.score = score
 
     def search(self, question):
-        return [{**HITS[0], "score": self.score}, HITS[1]]
+        return [{**HITS[0], "score": self.score}, {**HITS[1], "score": self.score - 0.1}]
 
 
 class FakeLLM:
@@ -41,6 +41,14 @@ def ask(reply, score=0.8):
 def test_low_score_refuses_without_calling_the_model():
     result, llm = ask("anything [1]", score=0.49)
     assert (result["status"], result["refused_by"], llm.calls) == ("refused", "score", 0)
+
+
+def test_threshold_uses_the_best_score_even_when_it_is_not_first():
+    class Hybrid:
+        def search(self, question):
+            return [{**HITS[0], "score": 0.4}, {**HITS[1], "score": 0.7}]
+    llm = FakeLLM("Cameras help police [2].")
+    assert answer("q", Hybrid(), llm)["status"] == "answered" and llm.calls == 1
 
 
 @pytest.mark.parametrize("reply", ["NOT_FOUND", "NOT_FOUND.", ""])

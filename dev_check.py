@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import config
-from answer import answer
+from answer import answer, best_score
 from llm import LocalLLM
 from retrieval import Retriever
 
@@ -22,12 +22,12 @@ def main():
     with open(DEV_FILE, encoding="utf-8", newline="") as f:
         questions = list(csv.DictReader(f))
     retriever = Retriever()
-    print(f"MIN_SCORE = {config.MIN_SCORE}")
+    print(f"MIN_SCORE = {config.MIN_SCORE}, mode = {retriever.mode}")
     for q in questions:
         hits = retriever.search(q["question"])
         pages = [h["pdf_page"] for h in hits]
         found = "" if q["type"] == "unanswerable" else f"page {q['expected_page']} found: {int(q['expected_page']) in pages}"
-        print(f"{q['id']:>3} {q['type']:<12} best score {hits[0]['score']:.3f}  {found}")
+        print(f"{q['id']:>3} {q['type']:<12} best score {best_score(hits):.3f}  {found}")
     if "--answers" not in sys.argv:
         return
     with LocalLLM() as llm:

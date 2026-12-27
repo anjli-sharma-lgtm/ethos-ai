@@ -97,13 +97,18 @@ def unsupported_numbers(text, hits):
     return sorted(numbers_in(text) - numbers_in(" ".join(h["text"] for h in hits)))
 
 
+def best_score(hits):
+    """In hybrid mode the first passage is not always the one with the highest cosine score."""
+    return max(h["score"] for h in hits)
+
+
 def answer_stream(question, retriever, llm):
     """Yield text pieces as they arrive, then one final result dictionary."""
     start = time.perf_counter()
     hits = retriever.search(question)
     result = {"question": question, "status": "refused", "refused_by": None, "text": REFUSAL,
               "citations": [], "unsupported_numbers": [], "hits": hits}
-    if hits[0]["score"] < config.MIN_SCORE:
+    if best_score(hits) < config.MIN_SCORE:
         result["refused_by"] = "score"
     else:
         raw = sent = ""
@@ -144,7 +149,7 @@ def main():
         print(f"  [{c['n']}] PDF page {c['pdf_page']} (printed {c['printed_page'] or '-'}), {c['section']}")
     if result["unsupported_numbers"]:
         print("  Warning, numbers not found in the passages:", ", ".join(result["unsupported_numbers"]))
-    print(f"  {result['seconds']} s, best score {result['hits'][0]['score']}")
+    print(f"  {result['seconds']} s, best score {best_score(result['hits'])}")
 
 
 if __name__ == "__main__":

@@ -98,7 +98,8 @@ def create_app(engine=None):
 
     @app.get("/api/status")
     def status():
-        return {"model": config.LLM_PATH.stem, "chunks": len(app.state.retriever.chunks), "host": config.HOST}
+        return {"model": config.LLM_PATH.stem, "chunks": len(app.state.retriever.chunks), "host": config.HOST,
+                "mode": config.RETRIEVAL_MODE}
 
     @app.post("/api/ask")
     def ask(request: AskRequest):

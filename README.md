@@ -13,6 +13,7 @@ This is an independent project, built as an internship assignment. It is not aff
 - **Follow-up questions:** "How is it different?" is combined with your previous question, and the combined search is shown as "Searched for: ...".
 - **Conversation memory:** saved on the laptop, with one button to delete everything.
 - **Activity log:** every request with the pages searched, scores, refusal reason and time. Exports to CSV.
+- **Two search modes:** vector (the default) and hybrid, which adds keyword matching.
 - **Evaluation script:** runs a set of test questions and summarises scores given by hand.
 
 ## Not built
@@ -23,7 +24,6 @@ These were planned but not built in the time available:
 - Risk Assessment
 - Checklist
 - Summaries
-- Hybrid search (keyword plus vector). Only vector search is implemented.
 
 ## Setup
 
@@ -47,10 +47,16 @@ Downloads, the search index and the database are kept outside the project, in `%
 
 Open http://127.0.0.1:8000. Press Ctrl+C in PowerShell to stop.
 
+To use hybrid search instead of vector search, set this first in the same PowerShell window. It applies to `app.py` and `evaluate.py` until you close the window:
+
+```powershell
+$env:ETHOS_RETRIEVAL_MODE = "hybrid"
+```
+
 ## How it works
 
 1. **Read the PDF** (`ingest.py`). The text is split into 90 passages. A passage never crosses a page, so each one has an exact page number. Each question in the Appendix 1 self-assessment tables stays together with its own mitigation strategies.
-2. **Search** (`retrieval.py`). The question is turned into a vector, and FAISS finds the 4 closest passages by cosine similarity.
+2. **Search** (`retrieval.py`). The question is turned into a vector, and FAISS finds the 4 closest passages by cosine similarity. In hybrid mode, BM25 also ranks passages by exact words, and the two rankings are merged with reciprocal rank fusion.
 3. **First refusal check** (`answer.py`). If the best score is under 0.60, ETHOS refuses without calling the model.
 4. **Answer.** The model sees only those 4 passages and must cite them. If they do not contain the answer, it is told to reply `NOT_FOUND`, which is the second refusal check. Temperature is 0.
 5. **Check the citations.** Code, not the model, checks that at least half of a sentence's key words appear in the passage it cites. If not, the citation is moved to the passage that fits best, or removed. If no citation is left, the answer is marked "Unverified". Numbers that appear in none of the passages are flagged.
@@ -61,6 +67,7 @@ Open http://127.0.0.1:8000. Press Ctrl+C in PowerShell to stop.
 | Model server | llama.cpp, build b13368 | Runs on the CPU with no installation |
 | Embeddings | bge-small-en-v1.5 through FastEmbed | Small and runs offline |
 | Search | FAISS, exact search | 90 passages need no approximation |
+| Keyword search | rank-bm25, hybrid mode only | Catches exact names and terms |
 | Web app | FastAPI with plain HTML, CSS and JavaScript | No build step and no outside scripts |
 | Storage | SQLite | One local file |
 
@@ -116,7 +123,7 @@ $python = "$env:USERPROFILE\ethos-ai-data\venv\Scripts\python.exe"
 & "$env:USERPROFILE\ethos-ai-data\venv\Scripts\python.exe" -m pytest -q
 ```
 
-There are 76 tests. Four of them use the real model, so stop the app first.
+There are 81 tests. Four of them use the real model, so stop the app first.
 
 ## Files
 

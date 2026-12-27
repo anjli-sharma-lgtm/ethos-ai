@@ -73,3 +73,26 @@ def test_stale_index_is_rejected(monkeypatch, tmp_path):
     monkeypatch.setattr(config, "INDEX_HASH_PATH", old)
     with pytest.raises(RuntimeError, match="build_index.py"):
         retrieval.Retriever()
+
+
+def test_vector_is_the_default_mode(retriever):
+    assert retriever.mode == "vector"
+
+
+def test_unknown_mode_is_rejected():
+    with pytest.raises(ValueError, match="RETRIEVAL_MODE"):
+        retrieval.Retriever("magic")
+
+
+def test_merged_ranking_rewards_agreement():
+    # "b" is second in both lists, which beats being first in one and missing from the other.
+    assert retrieval.merge_rankings([["a", "b"], ["c", "b"]])[0] == "b"
+
+
+def test_hybrid_returns_ranked_passages_with_cosine_scores(retriever):
+    question = "What happened in the Elaine Herzberg crash?"
+    hybrid = retrieval.Retriever("hybrid").search(question)
+    assert len(hybrid) == config.TOP_K == len({h["id"] for h in hybrid})
+    assert 28 in [h["pdf_page"] for h in hybrid]
+    everything = {h["id"]: h["score"] for h in retriever.search(question, len(retriever.chunks))}
+    assert all(h["score"] == everything[h["id"]] for h in hybrid)

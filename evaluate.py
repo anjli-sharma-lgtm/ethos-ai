@@ -20,7 +20,7 @@ EVAL_DIR = Path(__file__).parent / "eval"
 TYPES = ("easy", "hard", "unanswerable")
 QUESTION_COLUMNS = ["id", "type", "question", "expected_answer", "expected_page"]
 RESULT_COLUMNS = QUESTION_COLUMNS + ["answer", "status", "cited_pages", "retrieved_pages", "retrieval_hit",
-                                     "refused", "seconds", "peak_memory_mb", "score", "made_up"]
+                                     "refused", "seconds", "peak_memory_mb", "retrieval_mode", "score", "made_up"]
 
 
 def read_csv(path):
@@ -67,7 +67,7 @@ def peak_memory_mb(pids):
     return round(sum(psutil.Process(pid).memory_info().peak_wset for pid in pids) / 1024 ** 2)
 
 
-def result_row(q, result, memory):
+def result_row(q, result, memory, mode):
     retrieved = [h["pdf_page"] for h in result["hits"]]
     cited = list(dict.fromkeys(c["pdf_page"] for c in result["citations"]))
     hit = ""                                       # does not apply to unanswerable questions
@@ -76,7 +76,7 @@ def result_row(q, result, memory):
     return {**{c: q[c] for c in QUESTION_COLUMNS}, "answer": result["text"], "status": result["status"],
             "cited_pages": " ".join(map(str, cited)), "retrieved_pages": " ".join(map(str, retrieved)),
             "retrieval_hit": hit, "refused": "yes" if result["status"] == "refused" else "no",
-            "seconds": result["seconds"], "peak_memory_mb": memory, "score": "", "made_up": ""}
+            "seconds": result["seconds"], "peak_memory_mb": memory, "retrieval_mode": mode, "score": "", "made_up": ""}
 
 
 def run(questions_path, results_dir):
@@ -94,7 +94,7 @@ def run(questions_path, results_dir):
             for n, q in enumerate(questions, 1):
                 result = answer(q["question"], retriever, llm)
                 memory = peak_memory_mb([psutil.Process().pid, llm.process.pid])
-                writer.writerow(result_row(q, result, memory))
+                writer.writerow(result_row(q, result, memory, retriever.mode))
                 f.flush()                          # keep finished rows if the run is interrupted
                 print(f"{n}/{len(questions)}  {q['id']}  {result['status']}  {result['seconds']} s")
     except RuntimeError as error:                  # for example: the app is still running
@@ -123,7 +123,7 @@ def summarise(path):
 
     scored = [r for r in rows if r["score"]]
     checked = [r for r in rows if r["made_up"]]
-    lines = [f"Results: {path.name}, {len(rows)} questions"]
+    lines = [f"Results: {path.name}, {len(rows)} questions, {rows[0].get('retrieval_mode') or 'vector'} search"]
     if len(scored) < len(rows) or len(checked) < len(rows):
         lines.append(f"NOT FINAL: {len(rows) - len(scored)} rows have no score, {len(rows) - len(checked)} have no made_up")
     lines.append("\nAccuracy (your scores)")
