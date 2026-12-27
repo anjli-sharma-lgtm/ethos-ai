@@ -13,7 +13,7 @@ INDEX_HASH_PATH = DATA_DIR / "index" / "chunks.sha256"   # which chunks.json the
 PDF_URL = "https://www.niti.gov.in/sites/default/files/2021-02/Responsible-AI-22022021.pdf"
 
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
-RETRIEVAL_MODE = "vector"   # "hybrid" is added in Phase 6
+RETRIEVAL_MODE = "vector"   # the only mode built; anything else is rejected
 TOP_K = 4
 MIN_SCORE = 0.60            # refuse without calling the model below this. On eval/dev_questions.csv,
                             # unrelated questions scored up to 0.525 and answerable ones from 0.720

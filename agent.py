@@ -1,7 +1,7 @@
 """Decide what a request is allowed to do. Plain rules, no model involved."""
 import re
 
-# Every action the app will ever run. "ask" works now; the others get a workspace in Phase 5.
+# The planned actions. Only "ask" is built; route() never returns any of the others.
 ACTIONS = ("ask", "explain", "compare", "assess", "checklist", "summarize")
 
 OUT_OF_SCOPE = re.compile(
