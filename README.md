@@ -8,6 +8,8 @@ This is an independent project, built as an internship assignment. It is not aff
 
 I built it with the help of Claude Code, an AI coding assistant. ETHOS itself does not use Claude or any other cloud service. The test questions and scores are my own.
 
+[University_Scoring_Sheet.xlsx](University_Scoring_Sheet.xlsx) is my Part C scoring sheet.
+
 ## What works
 
 - **Ask workspace:** streaming answers with citations. Selecting a citation opens the passage and an image of its PDF page.
