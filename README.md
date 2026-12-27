@@ -86,9 +86,9 @@ The test set is 25 questions in `eval/questions.csv`: 10 easy, 10 hard and 5 una
 | Measure | Vector (default) | Hybrid |
 |---|---|---|
 | Accuracy, easy | 100% (10 of 10) | not scored |
-| Accuracy, hard | 90% (9 of 10) | not scored |
+| Accuracy, hard | 85% (8.5 of 10) | not scored |
 | Accuracy, unanswerable | 100% (5 of 5) | not scored |
-| Accuracy, all questions | 96% (24 of 25) | not scored |
+| Accuracy, all questions | 94% (23.5 of 25) | not scored |
 | Made-up rate | 4% (1 of 25) | not scored |
 | Right page in the top 4 passages | 90% (18 of 20) | 90% (18 of 20) |
 | Unanswerable questions refused | 100% (5 of 5) | 100% (5 of 5) |
@@ -96,19 +96,19 @@ The test set is 25 questions in `eval/questions.csv`: 10 easy, 10 hard and 5 una
 | Average time per question | 8.4 s | 9.1 s |
 | Peak memory (Python and llama-server) | 2061 MB | 2061 MB |
 
-Accuracy adds up the scores, so two half-correct answers count as one.
+Accuracy adds up the scores, so a partly correct answer counts as half.
 
 **Vector and hybrid tie.** Both found the right page for 18 of 20 answerable questions and missed the same two. On this test, hybrid search gave no measurable benefit, so vector stays the default. I have not scored the hybrid answers, so this compares search only, not answer quality.
 
 **What went wrong**
 
 - **One made-up detail (question 19).** Asked what the self-assessment guide covers, the model mentioned "opening hours" and "membership fees". These are not in the document. They leaked from a worked example about a library in the model's instructions, and the answer still carried a citation.
-- **One answer got stuck repeating itself (question 11).** Asked how Equality differs from Inclusivity and Non-discrimination, the model repeated the same phrase. ETHOS marked it "Unverified".
+- **One answer got stuck repeating itself (question 11).** Asked how Equality differs from Inclusivity and Non-discrimination, the model repeated the same phrase and never explained a difference. ETHOS marked it "Unverified". I first scored it 0.5, then lowered it to 0 when I reread it.
 - **Two search misses (questions 4 and 11).** Both ask about the Inclusivity and Non-discrimination principle. Its definition shares a passage with other principles, and neither search mode ranked that passage in the top 4.
 
 **How far to trust these numbers**
 
-- **I corrected page numbers in my answer key after the first run.** I had entered printed page numbers instead of PDF page numbers, and five of them were also one page off. I checked them against the PDF. This changed only the "right page" figures. The answers and my scores stayed the same.
+- **I corrected page numbers in my answer key after the first run.** I had entered printed page numbers instead of PDF page numbers, and five of them were also one page off. I checked them against the PDF. This changed only the "right page" figures, not the answers or my scores.
 - **Some test questions are close to practice ones.** The prompt and refusal threshold were tuned on 12 practice questions (`eval/dev_questions.csv`). Test questions 6 and 12 are close to two of them, so they are easier than truly new questions.
 - **The test is small, and I scored it myself.** One question moves the total by 4 points.
 
