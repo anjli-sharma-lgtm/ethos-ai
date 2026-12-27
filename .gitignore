@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.claude/settings.local.json
+
+# Mood-reference screenshots, not project assets
+design/
+
+# Safety net: these belong in %USERPROFILE%\ethos-ai-data
+venv/
+.venv/
+models/
+*.gguf
+*.pdf
+*.db
