@@ -123,7 +123,7 @@ $python = "$env:USERPROFILE\ethos-ai-data\venv\Scripts\python.exe"
 & "$env:USERPROFILE\ethos-ai-data\venv\Scripts\python.exe" -m pytest -q
 ```
 
-There are 81 tests. Four of them use the real model, so stop the app first.
+There are 86 tests. Four of them use the real model, so stop the app first.
 
 ## Files
 

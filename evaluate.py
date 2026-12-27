@@ -35,7 +35,11 @@ def read_csv(path):
 
 
 def page_numbers(text):
-    return {int(n) for n in re.findall(r"\d+", text)}
+    """'38-40, 45' means pages 38, 39, 40 and 45."""
+    pages = set()
+    for first, last in re.findall(r"(\d+)(?:\s*[-\u2013]\s*(\d+))?", text):
+        pages.update(range(int(first), int(last or first) + 1))
+    return pages
 
 
 def load_questions(path):

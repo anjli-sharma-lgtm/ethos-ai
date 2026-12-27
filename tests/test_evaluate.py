@@ -79,3 +79,8 @@ def test_result_row_leaves_scoring_to_the_person():
     out = evaluate.result_row(q, result, 2000, "hybrid")
     assert (out["score"], out["made_up"], out["retrieval_mode"]) == ("", "", "hybrid")
     assert (out["cited_pages"], out["retrieval_hit"], out["refused"]) == ("50", "yes", "no")
+
+
+@pytest.mark.parametrize("text, pages", [("50", {50}), ("38-40, 45", {38, 39, 40, 45}), ("49,50", {49, 50}), ("N/A", set()), ("", set())])
+def test_page_ranges_are_expanded(text, pages):
+    assert evaluate.page_numbers(text) == pages
