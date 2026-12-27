@@ -14,3 +14,14 @@ PDF_URL = "https://www.niti.gov.in/sites/default/files/2021-02/Responsible-AI-22
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 RETRIEVAL_MODE = "vector"   # "hybrid" is added in Phase 6
 TOP_K = 4
+MIN_SCORE = 0.60            # refuse without calling the model below this. On eval/dev_questions.csv,
+                            # unrelated questions scored up to 0.525 and answerable ones from 0.720
+
+HOST = "127.0.0.1"
+LLM_PORT = 8081
+LLAMA_SERVER = DATA_DIR / "llama.cpp" / "b13368" / "llama-server.exe"   # pinned build
+LLM_PATH = MODELS_DIR / "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+LLM_THREADS = 8             # measured: nearly as fast as 10, leaves the laptop responsive
+LLM_CONTEXT = 4096          # tokens: 4 passages + rules + answer
+MAX_ANSWER_TOKENS = 200
+MIN_SUPPORT = 0.5           # share of a sentence's key words that must be in the passage it cites

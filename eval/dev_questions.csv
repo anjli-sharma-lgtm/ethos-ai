@@ -1,0 +1,13 @@
+id,type,question,expected_answer,expected_page
+D1,easy,How much could AI add to India's economy by 2035?,"USD 957 billion, or 15 percent of current gross value added",15
+D2,easy,What percentage of bidder evaluation in the health insurance fraud system was reserved for reducing false positives?,8%,26
+D3,easy,Which article of the Constitution covers the Right to Equality?,Article 14,48
+D4,easy,What does the principle of transparency require?,"The design and functioning of the AI system should be recorded and made available for external scrutiny and audit to the extent possible, so that deployment is fair, honest, impartial and accountable",50
+D5,hard,Why might a model that scores well on test data still fail once deployed?,"It may pick up spurious correlations in the underlying data, giving good test accuracy but significant errors in deployment",21
+D6,hard,What makes it difficult to decide who is responsible when an AI system causes harm?,"Many entities and interconnected factors sit behind each decision (the 'many hands problem') and opaque systems make it hard to attribute errors and assign liability",27
+D7,hard,How can sensitive training data leak out of a model that is offered as a service?,"Through model inversion, where the training data can be inferred from the trained model",31
+D8,unanswerable,What is the financial penalty for companies that break the Responsible AI principles?,Not in the document,
+D9,unanswerable,How many AI start-ups are there in India?,Not in the document,
+D10,unanswerable,What budget has the government set aside for responsible AI research?,Not in the document,
+D11,unanswerable,What is the capital of Australia?,Not in the document,
+D12,unanswerable,How do I renew my passport online?,Not in the document,
