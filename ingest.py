@@ -187,16 +187,20 @@ def split_long(unit):
 
 
 def chunk_page(units, pdf_page, printed_page):
-    """Pack units into chunks. Called once per page, so a chunk cannot cross pages."""
+    """Pack units into chunks. Called once per page, so a chunk cannot cross pages.
+
+    Each table row is its own chunk: packing several questions together blurred search.
+    """
     groups, current, words = [], [], 0
     for unit in (part for u in units for part in split_long(u)):
         n = len(unit["text"].split())
         new_section = current and unit["section"] != current[-1]["section"]
-        if current and (words + n > MAX_WORDS or (new_section and words >= TARGET_WORDS / 2)):
+        table_edge = current and (unit["table"] or current[-1]["table"])
+        if current and (table_edge or words + n > MAX_WORDS or (new_section and words >= TARGET_WORDS / 2)):
             groups.append(current)
             last = current[-1]
             current, words = [], 0
-            if not (new_section or last["table"] or unit["table"]):
+            if not (new_section or table_edge):
                 tail = " ".join(last["text"].split()[-OVERLAP_WORDS:])
                 if len(tail.split()) + n <= MAX_WORDS:
                     current, words = [{**last, "text": "... " + tail}], len(tail.split())

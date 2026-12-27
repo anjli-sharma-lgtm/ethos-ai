@@ -44,6 +44,7 @@ def test_guide_questions_keep_their_own_strategies(built):
     chunks, _ = built
     rows = [line for c in chunks for line in c["text"].split("\n") if line.startswith("Question:")]
     assert len(rows) == 16          # counted by eye on PDF pages 53-58
+    assert all(c["text"].count("Question:") <= 1 for c in chunks)
     assert all(r.split("Mitigation strategies: (1)")[0] != "Question:  " for r in rows)
     bias = next(r for r in rows if "adequately evaluated for bias" in r)
     assert "Organize a diverse focus user group" in bias and "such situations are not harmed" in bias
