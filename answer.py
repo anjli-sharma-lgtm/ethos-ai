@@ -106,10 +106,14 @@ def answer_stream(question, retriever, llm):
     if hits[0]["score"] < config.MIN_SCORE:
         result["refused_by"] = "score"
     else:
-        raw = ""
+        raw = sent = ""
         for piece in llm.chat(build_messages(question, hits)):
             raw += piece
-            yield piece
+            start_of_reply = raw.strip()[:len("NOT_FOUND")]
+            if "NOT_FOUND".startswith(start_of_reply):
+                continue                       # may be a refusal: do not show it as text
+            yield raw[len(sent):]
+            sent = raw
         if "NOT_FOUND" in raw or not raw.strip():
             result["refused_by"] = "model"
         else:

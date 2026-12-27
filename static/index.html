@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ETHOS AI</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <nav class="sidebar" aria-label="Main">
+    <div class="brand"><img src="/static/icon.svg" alt="" width="28" height="28"><span>ETHOS</span></div>
+    <button class="nav-item" data-view="ask" aria-current="page">Ask</button>
+    <button class="nav-item" data-view="activity">Activity log</button>
+
+    <div class="recent-head"><span>Recent</span><button id="new-chat" class="link">New</button></div>
+    <ul id="recent" class="recent"></ul>
+
+    <button id="clear" class="nav-item quiet">Clear memory and log</button>
+  </nav>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <h1 id="view-title">Ask the document</h1>
+        <p class="source">NITI Aayog, Responsible AI: Part 1, Principles (February 2021)</p>
+      </div>
+      <span id="status" class="badge">Connecting</span>
+    </header>
+
+    <section id="view-ask" class="view">
+      <div id="thread" class="thread" aria-live="polite"></div>
+      <form id="ask-form" class="composer">
+        <label for="question" class="visually-hidden">Your question</label>
+        <textarea id="question" rows="1" maxlength="500" placeholder="Ask about the document"></textarea>
+        <button id="send" type="submit" class="primary">Ask</button>
+      </form>
+    </section>
+
+    <section id="view-activity" class="view" hidden>
+      <div class="table-head">
+        <p>Every request, what was searched and whether it was refused. Stored only on this laptop.</p>
+        <a class="secondary" href="/api/activity.csv">Export CSV</a>
+      </div>
+      <div id="activity" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <aside id="evidence" class="evidence" aria-label="Evidence"></aside>
+
+  <dialog id="clear-dialog">
+    <h2>Clear memory and log?</h2>
+    <p>This permanently deletes all conversations and the activity log from this laptop.</p>
+    <form method="dialog">
+      <button value="cancel" class="secondary">Cancel</button>
+      <button value="clear" class="primary">Delete everything</button>
+    </form>
+  </dialog>
+</body>
+</html>

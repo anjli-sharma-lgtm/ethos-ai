@@ -1,9 +1,10 @@
 """Paths shared by every script. Large or private files stay outside OneDrive."""
+import os
 from pathlib import Path
 
-DATA_DIR = Path.home() / "ethos-ai-data"
+DATA_DIR = Path(os.environ.get("ETHOS_DATA_DIR", Path.home() / "ethos-ai-data"))
 MODELS_DIR = DATA_DIR / "models"
-DB_DIR = DATA_DIR / "db"
+DB_PATH = DATA_DIR / "db" / "ethos.db"
 PDF_PATH = DATA_DIR / "pdf" / "responsible-ai.pdf"
 CHUNKS_PATH = DATA_DIR / "index" / "chunks.json"
 INDEX_PATH = DATA_DIR / "index" / "chunks.faiss"
@@ -17,7 +18,8 @@ TOP_K = 4
 MIN_SCORE = 0.60            # refuse without calling the model below this. On eval/dev_questions.csv,
                             # unrelated questions scored up to 0.525 and answerable ones from 0.720
 
-HOST = "127.0.0.1"
+HOST = "127.0.0.1"          # this laptop only
+APP_PORT = 8000
 LLM_PORT = 8081
 LLAMA_SERVER = DATA_DIR / "llama.cpp" / "b13368" / "llama-server.exe"   # pinned build
 LLM_PATH = MODELS_DIR / "qwen2.5-1.5b-instruct-q4_k_m.gguf"
