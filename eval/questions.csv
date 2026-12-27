@@ -1,1 +1,26 @@
 ﻿id,type,question,expected_answer,expected_page
+1,easy,What are the seven principles of Responsible AI proposed by NITI Aayog?,"Safety and Reliability, Equality, Inclusivity and Non-discrimination, Privacy and Security, Transparency, Accountability, and Protection and Reinforcement of Positive Human Values.",49-50
+2,easy,What does the principle of Safety and Reliability mean?,"AI should work reliably as intended, minimise risks, include safeguards and provide ways to address unexpected harm.",50
+3,easy,What does the principle of Equality require from AI systems?,AI systems must treat individuals in the same relevant circumstances equally.,50
+4,easy,What is meant by Inclusivity and Non-discrimination in AI?,AI should not deny opportunities or services to qualified people because of their identity or background.,50
+5,easy,What does Privacy and Security mean in Responsible AI?,"Personal and organisational data must be protected, and access should be restricted to authorised people.",50
+6,easy,Why is Transparency important in AI systems?,The design and functioning of AI should be documented and open to external scrutiny and auditing as far as possible.,50
+7,easy,What is the principle of Accountability in AI?,"Everyone involved in designing, developing and deploying AI must take responsibility for their actions and impacts.",50
+8,easy,What does Protection and Reinforcement of Positive Human Values mean?,AI should promote positive human values and should not disturb social harmony or community relationships.,51
+9,easy,What is the black box problem in Artificial Intelligence?,It refers to the difficulty of understanding how an AI system reaches its decisions or produces its outputs.,20
+10,easy,What is the difference between direct and indirect impacts of AI?,"Direct impacts affect people interacting with a particular AI system, while indirect impacts affect society more broadly.",17
+11,hard,How are Equality and Inclusivity and Non-discrimination different?,"Equality requires equal treatment of similarly situated individuals, while inclusivity focuses on preventing exclusion and discrimination based on identity or background.",50
+12,hard,Why can high accuracy alone be insufficient to ensure that an AI system is safe and reliable?,"A system may perform well on test data but rely on incorrect correlations, causing serious errors in real-world situations.","21,25"
+13,hard,How can the black box problem affect trust and accountability in AI systems?,"If decisions cannot be explained, users may lose trust, audits become difficult and responsibility for errors becomes harder to establish.","20,23,27"
+14,hard,How can biased training data lead to discrimination in AI recruitment?,"Historical hiring patterns can teach an AI system to favour certain groups, as illustrated by the Amazon recruitment example in the report.",24
+15,hard,"What problems can incorrect AI decisions create when delivering public services, and how can they be addressed?",People may be wrongly excluded from important services or benefits. Human intervention and mechanisms for raising objections can help address this.,25
+16,hard,What privacy risks are associated with using facial recognition technology?,Collecting images without consent can expose personal information and create risks of surveillance and misuse.,31
+17,hard,How does a legal and regulatory approach differ from a technology-based approach to managing AI risks?,"Legal approaches use laws, regulations and governance frameworks, while technology-based approaches use technical tools and methods to identify or reduce risks.","38-41,43-45"
+18,hard,Why are grievance redressal mechanisms important in responsible AI systems?,They allow people affected by harmful or incorrect AI decisions to raise complaints and seek appropriate remedies.,"49-50,53"
+19,hard,What should organisations assess before developing or deploying an AI system according to the self-assessment guide?,"They should assess potential short-term and long-term harm, establish grievance mechanisms and identify the explanations stakeholders may need.",53-54
+20,hard,How should organisations evaluate an AI system for bias before deployment?,"They should use diverse testers, calculate error rates across different population groups, stress-test difficult cases and document fairness performance.",57
+21,unanswerable,What is the current market price of an AI-powered facial recognition system in India?,The document does not provide current market prices for facial recognition systems.,N/A
+22,unanswerable,Which AI language model has the highest accuracy in India in 2026?,The document does not provide current market prices for facial recognition systems.,N/A
+23,unanswerable,What is the exact financial penalty imposed on an Indian university for violating these seven AI principles?,The document does not provide current market prices for facial recognition systems.,N/A
+24,unanswerable,is the site safe ?,The document does not provide current market prices for facial recognition systems.,N/A
+25,unanswerable,Which company currently has the largest market share in India's generative AI industry?,The document does not provide current market prices for facial recognition systems.,N/A

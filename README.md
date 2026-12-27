@@ -6,6 +6,8 @@ The document is NITI Aayog's [Responsible AI #AIForAll, Approach Document for In
 
 This is an independent project, built as an internship assignment. It is not affiliated with or endorsed by NITI Aayog, Reducate.ai or Planto.
 
+I built it with the help of Claude Code, an AI coding assistant. ETHOS itself does not use Claude or any other cloud service. The test questions and scores are my own.
+
 ## What works
 
 - **Ask workspace:** streaming answers with citations. Selecting a citation opens the passage and an image of its PDF page.
@@ -79,26 +81,36 @@ $env:ETHOS_RETRIEVAL_MODE = "hybrid"
 
 ## Evaluation
 
-The test set is 25 questions in `eval/questions.csv`, marked easy, hard or unanswerable. I wrote them and scored the answers by hand: 1 for correct, 0.5 for partly correct, 0 for wrong. Each question runs with no conversation memory.
+The test set is 25 questions in `eval/questions.csv`: 10 easy, 10 hard and 5 unanswerable. I wrote them and scored the answers by hand: 1 for correct, 0.5 for partly correct, 0 for wrong. Each question runs with no conversation memory. All numbers come from runs on the laptop described above.
 
-The prompt and the refusal threshold were tuned only on 12 separate practice questions (`eval/dev_questions.csv`), never on the test set.
+| Measure | Vector (default) | Hybrid |
+|---|---|---|
+| Accuracy, easy | 100% (10 of 10) | not scored |
+| Accuracy, hard | 90% (9 of 10) | not scored |
+| Accuracy, unanswerable | 100% (5 of 5) | not scored |
+| Accuracy, all questions | 96% (24 of 25) | not scored |
+| Made-up rate | 4% (1 of 25) | not scored |
+| Right page in the top 4 passages | 90% (18 of 20) | 90% (18 of 20) |
+| Unanswerable questions refused | 100% (5 of 5) | 100% (5 of 5) |
+| Answerable questions wrongly refused | 0% (0 of 20) | 0% (0 of 20) |
+| Average time per question | 8.4 s | 9.1 s |
+| Peak memory (Python and llama-server) | 2061 MB | 2061 MB |
 
-<!-- Fill in from: python evaluate.py --summary -->
+Accuracy adds up the scores, so two half-correct answers count as one.
 
-| Measure | Result |
-|---|---|
-| Accuracy, easy | _to be filled in_ |
-| Accuracy, hard | _to be filled in_ |
-| Accuracy, unanswerable | _to be filled in_ |
-| Accuracy, all questions | _to be filled in_ |
-| Made-up rate | _to be filled in_ |
-| Right page in the top 4 passages | _to be filled in_ |
-| Unanswerable questions refused | _to be filled in_ |
-| Answerable questions wrongly refused | _to be filled in_ |
-| Average time per question | _to be filled in_ |
-| Peak memory (Python and llama-server) | _to be filled in_ |
+**Vector and hybrid tie.** Both found the right page for 18 of 20 answerable questions and missed the same two. On this test, hybrid search gave no measurable benefit, so vector stays the default. I have not scored the hybrid answers, so this compares search only, not answer quality.
 
-**What went wrong and why:** _to be filled in after scoring_
+**What went wrong**
+
+- **One made-up detail (question 19).** Asked what the self-assessment guide covers, the model mentioned "opening hours" and "membership fees". These are not in the document. They leaked from a worked example about a library in the model's instructions, and the answer still carried a citation.
+- **One answer got stuck repeating itself (question 11).** Asked how Equality differs from Inclusivity and Non-discrimination, the model repeated the same phrase. ETHOS marked it "Unverified".
+- **Two search misses (questions 4 and 11).** Both ask about the Inclusivity and Non-discrimination principle. Its definition shares a passage with other principles, and neither search mode ranked that passage in the top 4.
+
+**How far to trust these numbers**
+
+- **I corrected page numbers in my answer key after the first run.** I had entered printed page numbers instead of PDF page numbers, and five of them were also one page off. I checked them against the PDF. This changed only the "right page" figures. The answers and my scores stayed the same.
+- **Some test questions are close to practice ones.** The prompt and refusal threshold were tuned on 12 practice questions (`eval/dev_questions.csv`). Test questions 6 and 12 are close to two of them, so they are easier than truly new questions.
+- **The test is small, and I scored it myself.** One question moves the total by 4 points.
 
 To repeat it, stop the app first, because both use the same model server port:
 
